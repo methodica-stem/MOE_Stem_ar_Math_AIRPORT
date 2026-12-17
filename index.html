@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مطار</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="fonts-ar.css?v=20261214">
+<link rel="stylesheet" href="style-ar.css?v=20261214">
+</head>
+<body>
+<div id="app" role="main">
+
+<!-- ===================================================================
+     One <section> per screen, numbered 1..N with no gaps, written out in
+     full here (the QA system counts the sections in this file).
+     Attribute order matters to the translation tools: class first, then
+     data-screen.
+       data-sid    short ASCII name, stable when screens are renumbered
+       data-type   opening | explain | video | tiles | hub | question | applet | finish
+     Banner comment per screen: number, title, storyboard slides.
+     Skeleton (Phase 1): text is final, pictures / videos / applets are placeholders.
+     =================================================================== -->
+
+<!-- ================= SCREEN 1 — סרטון פתיחה — השיחה במטבח (שקפים 2-8) ================= -->
+<section class="screen active" data-screen="1" data-sid="video-intro" data-type="video" tabindex="-1">
+  <div class="video-wrap">
+    <video class="video-el" playsinline preload="metadata" disablepictureinpicture controlslist="nodownload noremoteplayback nofullscreen noplaybackrate" data-poster="assets/images/video-intro-poster.jpg">
+      <source src="assets/videos/AIRPORT_ARAB_PART1_V1.mp4?v=20261217#t=0.001" type="video/mp4">
+    </video>
+    <!-- Captions: AIRPORT_PART1_V2.srt (cue start and end, as in the file). -->
+    <div class="vcap-src" data-clear-after="59.31" hidden>
+      <span data-t="0.70" data-end="3.74">موسم الرحلات الجوّيّة في ذروته.</span>
+      <span data-t="3.74" data-end="6.43">يمتلئ المطار بالمسافرين</span>
+      <span data-t="6.43" data-end="11.28">وتستعدّ الطواقم لإحدى أكثر الفترات ازدحاما في السنة.</span>
+      <span data-t="11.28" data-end="13.92">أمّي، أنت تعملين في المطار.</span>
+      <span data-t="13.92" data-end="17.60">لماذا لديكم الآن بالذات كلّ هذا العمل؟</span>
+      <span data-t="17.60" data-end="21.78">لأنّ المطار يكون في أشدّ ازدحامه في العطلة الصيفيّة،</span>
+      <span data-t="21.78" data-end="24.40">ونحن بحاجة إلى الاستعداد.</span>
+      <span data-t="24.40" data-end="26.54">لكن ماذا هناك لتفعلوه أصلا؟</span>
+      <span data-t="26.54" data-end="30.22">يأتي الناس، يصعدون إلى الطائرة ويسافرون.</span>
+      <span data-t="30.22" data-end="31.60">آه يا مازن.</span>
+      <span data-t="31.60" data-end="33.81">ليت الأمر بهذه البساطة.</span>
+      <span data-t="33.81" data-end="36.10">قبل أن تقلع أيّ طائرة،</span>
+      <span data-t="36.10" data-end="38.72">يخطّط طاقمنا للعمل مسبقا.</span>
+      <span data-t="38.72" data-end="41.19">تساعدنا البيانات على أن نقرّر:</span>
+      <span data-t="41.19" data-end="43.79">كم عاملا سيكون في كلّ منطقة،</span>
+      <span data-t="43.79" data-end="45.96">كم منصّة ستُفتح،</span>
+      <span data-t="45.96" data-end="48.88">وكيف سيجري العمل على مدار اليوم.</span>
+      <span data-t="48.88" data-end="50.55">حقّا؟</span>
+      <span data-t="50.55" data-end="51.56">نعم!</span>
+      <span data-t="51.56" data-end="54.15">أتعرف ماذا؟ خطرت لي فكرة.</span>
+      <span data-t="54.15" data-end="55.29">إذا أردت،</span>
+      <span data-t="55.29" data-end="59.31">انضمّ إليّ غدا في يوم عمل، وسترى ذلك بنفسك.</span>
+    </div>
+    <div class="video-caption hidden"><p></p></div>
+    <!-- A note about the data, not a caption: above the captions, its own look, top right corner, on screen from the first frame of the video until 3 s (script.js: data-show-from / data-show-until, in video time). -->
+    <p class="video-credit is-off" aria-hidden="true" data-show-from="0" data-show-until="3">عولجت الأعداد في المهمّة بناء على بيانات من سنة 2025</p>
+    <button class="play-btn-big" type="button" aria-label="تشغيل الفيديو"></button>
+    <div class="moe-logo"><img src="assets/images/logos/logo-moe-white.png" alt="وزارة التربية والتعليم – دائرة الابتكار والتكنولوجيا"></div>
+  </div>
+  <button class="nav-btn nav-next hidden" type="button" aria-label="التالي"></button>
+</section>
+
+<!-- ================= SCREEN 2 — למחרת במשרד של אמא (שקף 9) ================= -->
+<section class="screen" data-screen="2" data-sid="story-office" data-type="explain" tabindex="-1">
+  <div class="scene scene-clip" aria-hidden="true">
+    <img class="screen-bg" src="assets/images/story-office-bg.jpg" alt="">
+    <video class="scene-vid" muted playsinline preload="auto" disablepictureinpicture src="assets/videos/screen2_animated.mp4"></video>
+  </div>
+  <div class="narration-banner">
+    <div class="nb-text"><p>جاء مازن في اليوم التالي إلى مكتب أمّه.</p><p>كانت بيانات المسافرين تنتظرها على الطاولة استعدادا للاجتماع القريب.</p><p>شعر مازن بالفضول وألقى نظرة على الأعداد.</p></div>
+    <button class="narr-play" type="button" aria-label="قراءة النصّ" aria-pressed="false"></button>
+    <audio class="narr-audio" preload="none" src="assets/audio/screen2_narration.mp3"></audio>
+  </div>
+  <button class="nav-btn nav-prev" type="button" aria-label="العودة"></button>
+  <button class="nav-btn nav-next hidden" type="button" aria-label="التالي"></button>
+</section>
+
+<!-- ================= SCREEN 3 — שאלה 1 — קריאת מספרים גדולים (שקפים 10-11) ================= -->
+<section class="screen" data-screen="3" data-sid="q1" data-type="question" data-kind="single" data-opt-handle=".q-mark" data-feedback-close data-weight="12.5" data-step="1" tabindex="-1">
+  <img class="screen-bg" src="assets/images/bg-airport.jpg" alt="">
+  <div class="q-overlay"></div>
+  <div class="q-card">
+    <h2 class="q-title">السؤال رقم 1</h2>
+    <p class="q-body">بدأ مازن يقرأ بصوت عال عدد المسافرين الذين مرّوا عبر كلّ واحد من المطارات في السنة الأخيرة.</p>
+    <p class="q-instruction">استمعوا إلى التسجيلات واختاروا التسجيل الذي قرأ فيه مازن عدد المسافرين بشكل صحيح.</p>
+    <div class="q-answers" role="radiogroup" aria-label="خيارات الإجابة">
+      <!-- Each card is one of the four skyline cards of the script (the sound bar is painted in the picture; the reading is the card's <audio>, Matan_<City>_Question.mp3; the feedback lines use Matan_<City>_Feedback.mp3, Tokyo (the right card) reuses its Question file — open question 12 still asks whether it should be video). The city and number are live text in the white band. -->
+      <div class="q-opt reader-card" data-id="1" role="radio" tabindex="0" aria-checked="false"><img class="reader-pic" src="assets/images/q1-card-paris.png" alt=""><span class="q-mark"></span><span class="reader-label"><span class="card-city">باريس:</span> <span class="card-num">72,014,271</span></span><button class="reader-play" type="button" aria-label="تشغيل" aria-pressed="false"><span class="rp-ico" aria-hidden="true"></span><span class="rp-wave" aria-hidden="true"><i style="--h:0.22"></i><i style="--h:0.3"></i><i style="--h:0.42"></i><i style="--h:0.28"></i><i style="--h:0.55"></i><i style="--h:0.4"></i><i style="--h:0.7"></i><i style="--h:0.5"></i><i style="--h:0.9"></i><i style="--h:0.62"></i><i style="--h:1"></i><i style="--h:0.74"></i><i style="--h:0.46"></i><i style="--h:0.82"></i><i style="--h:0.58"></i><i style="--h:0.36"></i><i style="--h:0.66"></i><i style="--h:0.94"></i><i style="--h:0.7"></i><i style="--h:0.44"></i><i style="--h:0.6"></i><i style="--h:0.32"></i><i style="--h:0.5"></i><i style="--h:0.26"></i><i style="--h:0.38"></i><i style="--h:0.2"></i></span></button><audio class="reader-audio" preload="none" src="assets/audio/Matan_Paris_Question.mp3"></audio><span class="reader-cap" hidden>باريس: اثنان وسبعون مليونا، ومئة وأربعون ألفا، ومئتان وواحد وسبعون.</span></div>
+      <div class="q-opt reader-card" data-id="2" data-correct role="radio" tabindex="0" aria-checked="false"><img class="reader-pic" src="assets/images/q1-card-tokyo.png" alt=""><span class="q-mark"></span><span class="reader-label"><span class="card-city">طوكيو:</span> <span class="card-num">91,679,814</span></span><button class="reader-play" type="button" aria-label="تشغيل" aria-pressed="false"><span class="rp-ico" aria-hidden="true"></span><span class="rp-wave" aria-hidden="true"><i style="--h:0.22"></i><i style="--h:0.3"></i><i style="--h:0.42"></i><i style="--h:0.28"></i><i style="--h:0.55"></i><i style="--h:0.4"></i><i style="--h:0.7"></i><i style="--h:0.5"></i><i style="--h:0.9"></i><i style="--h:0.62"></i><i style="--h:1"></i><i style="--h:0.74"></i><i style="--h:0.46"></i><i style="--h:0.82"></i><i style="--h:0.58"></i><i style="--h:0.36"></i><i style="--h:0.66"></i><i style="--h:0.94"></i><i style="--h:0.7"></i><i style="--h:0.44"></i><i style="--h:0.6"></i><i style="--h:0.32"></i><i style="--h:0.5"></i><i style="--h:0.26"></i><i style="--h:0.38"></i><i style="--h:0.2"></i></span></button><audio class="reader-audio" preload="none" src="assets/audio/Matan_Tokyo_Question.mp3"></audio><span class="reader-cap" hidden>طوكيو: واحد وتسعون مليونا، وستمئة وتسعة وسبعون ألفا، وثمانمئة وأربعة عشر مسافرا.</span></div>
+      <div class="q-opt reader-card" data-id="3" role="radio" tabindex="0" aria-checked="false"><img class="reader-pic" src="assets/images/q1-card-frankfurt.png" alt=""><span class="q-mark"></span><span class="reader-label"><span class="card-city">فرانكفورت:</span> <span class="card-num">63,277,005</span></span><button class="reader-play" type="button" aria-label="تشغيل" aria-pressed="false"><span class="rp-ico" aria-hidden="true"></span><span class="rp-wave" aria-hidden="true"><i style="--h:0.22"></i><i style="--h:0.3"></i><i style="--h:0.42"></i><i style="--h:0.28"></i><i style="--h:0.55"></i><i style="--h:0.4"></i><i style="--h:0.7"></i><i style="--h:0.5"></i><i style="--h:0.9"></i><i style="--h:0.62"></i><i style="--h:1"></i><i style="--h:0.74"></i><i style="--h:0.46"></i><i style="--h:0.82"></i><i style="--h:0.58"></i><i style="--h:0.36"></i><i style="--h:0.66"></i><i style="--h:0.94"></i><i style="--h:0.7"></i><i style="--h:0.44"></i><i style="--h:0.6"></i><i style="--h:0.32"></i><i style="--h:0.5"></i><i style="--h:0.26"></i><i style="--h:0.38"></i><i style="--h:0.2"></i></span></button><audio class="reader-audio" preload="none" src="assets/audio/Matan_Frankfurt_Question.mp3"></audio><span class="reader-cap" hidden>فرانكفورت: ثلاثة وستون مليونا، ومئتان وسبعة وسبعون ألفا وخمسمئة مسافر.</span></div>
+      <div class="q-opt reader-card" data-id="4" role="radio" tabindex="0" aria-checked="false"><img class="reader-pic" src="assets/images/q1-card-dubai.png" alt=""><span class="q-mark"></span><span class="reader-label"><span class="card-city">دبي:</span> <span class="card-num">95,200,060</span></span><button class="reader-play" type="button" aria-label="تشغيل" aria-pressed="false"><span class="rp-ico" aria-hidden="true"></span><span class="rp-wave" aria-hidden="true"><i style="--h:0.22"></i><i style="--h:0.3"></i><i style="--h:0.42"></i><i style="--h:0.28"></i><i style="--h:0.55"></i><i style="--h:0.4"></i><i style="--h:0.7"></i><i style="--h:0.5"></i><i style="--h:0.9"></i><i style="--h:0.62"></i><i style="--h:1"></i><i style="--h:0.74"></i><i style="--h:0.46"></i><i style="--h:0.82"></i><i style="--h:0.58"></i><i style="--h:0.36"></i><i style="--h:0.66"></i><i style="--h:0.94"></i><i style="--h:0.7"></i><i style="--h:0.44"></i><i style="--h:0.6"></i><i style="--h:0.32"></i><i style="--h:0.5"></i><i style="--h:0.26"></i><i style="--h:0.38"></i><i style="--h:0.2"></i></span></button><audio class="reader-audio" preload="none" src="assets/audio/Matan_Dubai_Question.mp3"></audio><span class="reader-cap" hidden>دبي: خمسة وتسعون مليونا، وألفان وستون مسافرا.</span></div>
+    </div>
+  </div>
+  <!-- Captions of the readings (accessibility): the text of the reading that is playing, under the cards; script.js (reader click). The feedback needs none: its lines are written out. -->
+  <div class="q-caption" hidden><p></p></div>
+  <button class="btn-check" type="button" disabled>هل إجابتي صحيحة؟</button>
+  <div class="fb-src" hidden>
+    <div data-fb="retry"><p class="fb-t">هذه ليست الإجابة، حاولوا مرّة أخرى.</p></div>
+    <div data-fb="correct"><p class="fb-t">إجابتك صحيحة!</p>
+      <p>انقروا على رمز الصوت بجانب كلّ مدينة في القائمة لتسمعوا كيف تُقرأ الأعداد بشكل صحيح:</p>
+      <p class="fb-read"><button class="fb-speak" type="button" aria-pressed="false" data-say="assets/audio/Matan_Paris_Feedback.mp3" aria-label="تشغيل القراءة الصحيحة: باريس"></button><span>باريس: اثنان وسبعون مليونا، وأربعة عشر ألفا، ومئتان وواحد وسبعون مسافرا.</span></p>
+      <p class="fb-read"><button class="fb-speak" type="button" aria-pressed="false" data-say="assets/audio/Matan_Tokyo_Question.mp3" aria-label="تشغيل القراءة الصحيحة: طوكيو"></button><span>طوكيو: واحد وتسعون مليونا، وستمئة وتسعة وسبعون ألفا، وثمانمئة وأربعة عشر مسافرا.</span></p>
+      <p class="fb-read"><button class="fb-speak" type="button" aria-pressed="false" data-say="assets/audio/Matan_Frankfurt_Feedback.mp3" aria-label="تشغيل القراءة الصحيحة: فرانكفورت"></button><span>فرانكفورت: ثلاثة وستون مليونا، ومئتان وسبعة وسبعون ألفا، وخمسة مسافرين.</span></p>
+      <p class="fb-read"><button class="fb-speak" type="button" aria-pressed="false" data-say="assets/audio/Matan_Dubai_Feedback.mp3" aria-label="تشغيل القراءة الصحيحة: دبي"></button><span>دبي: خمسة وتسعون مليونا، ومئتا ألف وستون مسافرا.</span></p></div>
+    <div data-fb="wrong2"><p class="fb-t">هذا خطأ</p>
+      <p>انقروا على رمز الصوت بجانب كلّ مدينة في القائمة لتسمعوا كيف تُقرأ الأعداد بشكل صحيح:</p>
+      <p class="fb-read"><button class="fb-speak" type="button" aria-pressed="false" data-say="assets/audio/Matan_Paris_Feedback.mp3" aria-label="تشغيل القراءة الصحيحة: باريس"></button><span>باريس: اثنان وسبعون مليونا، وأربعة عشر ألفا، ومئتان وواحد وسبعون مسافرا.</span></p>
+      <p class="fb-read"><button class="fb-speak" type="button" aria-pressed="false" data-say="assets/audio/Matan_Tokyo_Question.mp3" aria-label="تشغيل القراءة الصحيحة: طوكيو"></button><span>طوكيو: واحد وتسعون مليونا، وستمئة وتسعة وسبعون ألفا، وثمانمئة وأربعة عشر مسافرا.</span></p>
+      <p class="fb-read"><button class="fb-speak" type="button" aria-pressed="false" data-say="assets/audio/Matan_Frankfurt_Feedback.mp3" aria-label="تشغيل القراءة الصحيحة: فرانكفورت"></button><span>فرانكفورت: ثلاثة وستون مليونا، ومئتان وسبعة وسبعون ألفا، وخمسة مسافرين.</span></p>
+      <p class="fb-read"><button class="fb-speak" type="button" aria-pressed="false" data-say="assets/audio/Matan_Dubai_Feedback.mp3" aria-label="تشغيل القراءة الصحيحة: دبي"></button><span>دبي: خمسة وتسعون مليونا، ومئتا ألف وستون مسافرا.</span></p></div>
+  </div>
+  <button class="nav-btn nav-prev" type="button" aria-label="العودة"></button>
+  <button class="nav-btn nav-next hidden" type="button" aria-label="التالي"></button>
+</section>
+
+<!-- ================= SCREEN 4 — סרטון — מה זה אומדן? (שקפים 12-14) ================= -->
+<section class="screen" data-screen="4" data-sid="video-estimate" data-type="video" tabindex="-1">
+  <div class="video-wrap">
+    <video class="video-el" playsinline preload="metadata" disablepictureinpicture controlslist="nodownload noremoteplayback nofullscreen noplaybackrate" data-poster="assets/images/video-estimate-poster.jpg">
+      <source src="assets/videos/AIRPORT_ARAB_PART2_V1.mp4?v=20261217#t=0.001" type="video/mp4">
+    </video>
+    <!-- Captions: AIRPORT_PART2_V2.srt (cue start and end, as in the file). -->
+    <div class="vcap-src" data-clear-after="34.62" hidden>
+      <span data-t="0.34" data-end="3.98">أُعدّ اليوم تقريرا يقارن بين مطارنا</span>
+      <span data-t="3.98" data-end="6.30">ومطارات أخرى في العالم.</span>
+      <span data-t="6.30" data-end="8.98">نستخدم للمقارنة تقديرا</span>
+      <span data-t="8.98" data-end="12.98">لعدد المسافرين في مطارات مختلفة في العالم.</span>
+      <span data-t="12.98" data-end="14.75">ما هو التقدير؟</span>
+      <span data-t="15.59" data-end="17.30">سؤال ممتاز!</span>
+      <span data-t="17.30" data-end="20.95">التقدير هو قيمة تقريبيّة لعدد ما.</span>
+      <span data-t="20.95" data-end="24.98">حين يتعلّق الأمر بكمّيّات كبيرة جدا،</span>
+      <span data-t="24.98" data-end="28.02">لا نستخدم دائما العدد الدقيق،</span>
+      <span data-t="28.02" data-end="30.66">بل نستخدم عددا تقريبيّا.</span>
+      <span data-t="30.66" data-end="34.62">يصبح الحساب والمقارنة بين البيانات أسهل هكذا.</span>
+    </div>
+    <div class="video-caption hidden"><p></p></div>
+    <button class="play-btn-big" type="button" aria-label="تشغيل الفيديو"></button>
+  </div>
+  <button class="nav-btn nav-prev" type="button" aria-label="العودة"></button>
+  <button class="nav-btn nav-next hidden" type="button" aria-label="التالي"></button>
+</section>
+
+<!-- ================= SCREEN 5 — שאלה 2 — עיגול לעשרות אלפים (שקפים 15-16) ================= -->
+<section class="screen" data-partial-hint="any" data-screen="5" data-sid="q2" data-type="question" data-kind="dnd" data-dnd-final="compare" data-dnd-toggle data-weight="12.5" data-step="2" tabindex="-1">
+  <img class="screen-bg" src="assets/images/bg-airport.jpg" alt="">
+  <div class="q-overlay"></div>
+  <button class="help-btn" type="button" data-popup="help-q2">مساعدة</button>
+  <div class="popup-src popup-by-btn" id="help-q2" hidden>
+    <p>عندما نقرّب الأعداد، نعرضها بشكل أقلّ دقّة لكنّه أسهل للتقدير. تشير العلامة ≈ إلى العدد المقرّب «القريب» من العدد المعطى لكنّه لا يساويه.</p>
+  </div>
+  <div class="q-card">
+    <h2 class="q-title">السؤال رقم 2</h2>
+    <p class="q-body">إحدى الطرق للحصول على تقدير قريب من العدد الأصليّ هي تقريب الأعداد. <span class="sent">سنقرّب الأعداد في حالتنا إلى عشرات الآلاف.</span> تُعرض أمامكم أعداد المسافرين الذين مرّوا عبر المطارات.</p>
+    <p class="q-instruction">جرّوا الأعداد الملائمة لتقريبها إلى عشرات الآلاف.</p>
+    <div class="dnd-bank" aria-label="مخزن الأعداد">
+      <span class="chip-cell" data-for="c1"><button class="dnd-chip" type="button" data-chip="c1" data-order="1">68,780,000</button></span>
+      <span class="chip-cell" data-for="c2"><button class="dnd-chip" type="button" data-chip="c2" data-order="2">68,770,000</button></span>
+      <span class="chip-cell" data-for="c3"><button class="dnd-chip" type="button" data-chip="c3" data-order="3">62,570,000</button></span>
+      <span class="chip-cell" data-for="c4"><button class="dnd-chip" type="button" data-chip="c4" data-order="4">62,560,000</button></span>
+      <span class="chip-cell" data-for="c5"><button class="dnd-chip" type="button" data-chip="c5" data-order="5">32,640,000</button></span>
+      <span class="chip-cell" data-for="c6"><button class="dnd-chip" type="button" data-chip="c6" data-order="6">32,630,000</button></span>
+    </div>
+    <div class="dnd-rows">
+      <div class="dnd-row"><span class="dnd-label">أمستردام:</span><span class="dnd-slot" data-accept="c1" role="button" tabindex="0" aria-label="مكان فارغ 1"></span><span class="dnd-val"><span class="ltr">68,776,052 ≈</span></span></div>
+      <div class="dnd-row"><span class="dnd-label">نيويورك:</span><span class="dnd-slot" data-accept="c3" role="button" tabindex="0" aria-label="مكان فارغ 2"></span><span class="dnd-val"><span class="ltr">62,568,432 ≈</span></span></div>
+      <div class="dnd-row"><span class="dnd-label">فيينا:</span><span class="dnd-slot" data-accept="c6" role="button" tabindex="0" aria-label="مكان فارغ 3"></span><span class="dnd-val"><span class="ltr">32,634,803 ≈</span></span></div>
+    </div>
+  </div>
+  <button class="btn-check" type="button" disabled>هل إجابتي صحيحة؟</button>
+  <div class="fb-src" hidden>
+    <div data-fb="retry"><p class="fb-t">هذه ليست الإجابة، حاولوا مرّة أخرى.</p><p>يمكنكم النقر على زرّ المساعدة للحصول على تلميح.</p></div>
+    <div data-fb="retryPartial"><p class="fb-t">الإجابة صحيحة جزئيّا، حاولوا مرّة أخرى.</p><p>يمكنكم النقر على زرّ المساعدة للحصول على تلميح.</p></div>
+    <div data-fb="correct"><p class="fb-t">إجابتك صحيحة!</p><p>يتمّ الآن عرض التقريب الصحيح للأعداد.</p><p>كي نقرّب إلى عشرات الآلاف، نفحص رقم منزلة الآلاف: إذا كان 5 أو أكثر، نقرّب إلى الأعلى، وإذا كان أصغر من 5، نقرّب إلى الأسفل.</p></div>
+    <div data-fb="partial"><p class="fb-t">الإجابة صحيحة جزئيّا</p><p>يتمّ الآن عرض التقريب الصحيح للأعداد.</p><p>كي نقرّب إلى عشرات الآلاف، نفحص رقم منزلة الآلاف: إذا كان 5 أو أكثر، نقرّب إلى الأعلى، وإذا كان أصغر من 5، نقرّب إلى الأسفل.</p></div>
+    <div data-fb="wrong2"><p class="fb-t">هذا خطأ</p><p>يتمّ الآن عرض التقريب الصحيح للأعداد.</p><p>كي نقرّب إلى عشرات الآلاف، نفحص رقم منزلة الآلاف: إذا كان 5 أو أكثر، نقرّب إلى الأعلى، وإذا كان أصغر من 5، نقرّب إلى الأسفل.</p></div>
+  </div>
+  <button class="nav-btn nav-prev" type="button" aria-label="العودة"></button>
+  <button class="nav-btn nav-next hidden" type="button" aria-label="التالي"></button>
+</section>
+
+<!-- ================= SCREEN 6 — הנתונים המבולגנים (שקף 17) ================= -->
+<section class="screen" data-screen="6" data-sid="story-data" data-type="explain" tabindex="-1">
+  <div class="scene scene-clip" aria-hidden="true">
+    <img class="screen-bg" src="assets/images/story-data-bg.jpg" alt="">
+    <video class="scene-vid" muted playsinline preload="auto" disablepictureinpicture src="assets/videos/screen6_animated.mp4"></video>
+  </div>
+  <div class="narration-banner">
+    <div class="nb-text"><p>أخبرت أمّ مازن ابنها أنّ هناك مشكلة صغيرة في البيانات التي وصلت...</p><p>البيانات مبعثرة تماما!</p><p>هل يستطيع مازن أن يساعدها في ترتيبها؟</p></div>
+    <button class="narr-play" type="button" aria-label="قراءة النصّ" aria-pressed="false"></button>
+    <audio class="narr-audio" preload="none" src="assets/audio/screen6_narration.mp3"></audio>
+  </div>
+  <button class="nav-btn nav-prev" type="button" aria-label="العودة"></button>
+  <button class="nav-btn nav-next hidden" type="button" aria-label="التالي"></button>
+</section>
+
+<!-- ================= SCREEN 7 — שאלה 3 — סידור שדות תעופה מהקטן לגדול (שקפים 18-19) ================= -->
+<section class="screen" data-partial-hint="any" data-screen="7" data-sid="q3" data-type="question" data-kind="dnd" data-dnd-mode="swap" data-dnd-final="compare" data-dnd-badges data-dnd-toggle data-weight="12.5" data-step="3" tabindex="-1">
+  <img class="screen-bg" src="assets/images/bg-airport.jpg" alt="">
+  <div class="q-overlay"></div>
+  <button class="help-btn" type="button" data-popup="help-q3">مساعدة</button>
+  <div class="popup-src popup-by-btn" id="help-q3" hidden>
+    <p>يمرّ عبر مطار روما أقلّ عدد من المسافرين.</p>
+  </div>
+  <div class="q-card">
+    <h2 class="q-title">السؤال رقم 3</h2>
+    <p class="q-body">نظر مازن إلى بيانات شهري تموز‑آب، التي شملت مجموع المسافرين كلّهم (الداخلين والخارجين) الذين مرّوا عبر مطارات مختلفة في أنحاء العالم.</p>
+    <p class="q-body">معلومة مهمّة: البيانات مقرّبة إلى عشرات الآلاف. <button class="help-btn info-btn" type="button" data-popup="info-q3" aria-label="معلومات"></button></p>
+    <div class="popup-src popup-by-btn" id="info-q3" hidden>
+      <p>تقريب عدد إلى عشرات الآلاف يعني أن نكتب عدد عشرات الآلاف الكاملة الأقرب إليه.</p>
+      <p>مثال: نقرّب العدد 12,486,743 إلى عشرات الآلاف فنحصل على 12,490,000.</p>
+    </div>
+    <p class="q-instruction">جرّوا المطارات ورتّبوها من الأصغر إلى الأكبر بحسب عدد المسافرين الذين مرّوا عبرها:</p>
+    <!-- The cards start in the storyboard's order (slide 18) with the two end cards swapped (SME 2026-11-24: London and Rome started in their right places); the learner swaps them into order.
+         The first slot (right) is the largest number of passengers, the last (left) the smallest. -->
+    <div class="order-line" aria-label="المطارات">
+      <span class="dnd-slot" data-accept="c1" role="button" tabindex="0" aria-label="مكان 1"><button class="dnd-chip" type="button" data-chip="c6" data-order="6" data-fix="فيوميتشينو"><span class="chip-name">فيوميتشينو</span><span class="chip-place">في روما</span><span class="chip-num">11,150,000</span><img class="flag" src="assets/images/q3-flag-it.png" alt=""></button></span>
+      <span class="dnd-slot" data-accept="c5" role="button" tabindex="0" aria-label="مكان 2"><button class="dnd-chip" type="button" data-chip="c2" data-order="2" data-fix="فرانكفورت"><span class="chip-name">فرانكفورت</span><span class="chip-place">في ألمانيا</span><span class="chip-num">11,890,000</span><img class="flag" src="assets/images/q3-flag-de.png" alt=""></button></span>
+      <span class="dnd-slot" data-accept="c2" role="button" tabindex="0" aria-label="مكان 3"><button class="dnd-chip" type="button" data-chip="c3" data-order="3" data-fix="إل برات"><span class="chip-name">إل برات</span><span class="chip-place">في برشلونة</span><span class="chip-num">11,490,000</span><img class="flag" src="assets/images/q3-flag-es.png" alt=""></button></span>
+      <span class="dnd-slot" data-accept="c3" role="button" tabindex="0" aria-label="مكان 4"><button class="dnd-chip" type="button" data-chip="c4" data-order="4" data-fix="سخيبول"><span class="chip-name">سخيبول</span><span class="chip-place">في أمستردام</span><span class="chip-num">11,350,000</span><img class="flag" src="assets/images/q3-flag-nl.png" alt=""></button></span>
+      <span class="dnd-slot" data-accept="c4" role="button" tabindex="0" aria-label="مكان 5"><button class="dnd-chip" type="button" data-chip="c5" data-order="5" data-fix="شارل ديغول"><span class="chip-name">شارل ديغول</span><span class="chip-place">في فرنسا</span><span class="chip-num">12,310,000</span><img class="flag" src="assets/images/q3-flag-fr.png" alt=""></button></span>
+      <span class="dnd-slot" data-accept="c6" role="button" tabindex="0" aria-label="مكان 6"><button class="dnd-chip" type="button" data-chip="c1" data-order="1" data-fix="هيثرو"><span class="chip-name">هيثرو</span><span class="chip-place">في لندن</span><span class="chip-num">15,000,000</span><img class="flag" src="assets/images/q3-flag-uk.png" alt=""></button></span>
+    </div>
+    <div class="order-axis">
+      <span class="end-tag">أكبر عدد من المسافرين</span>
+      <span class="axis-line"></span>
+      <span class="end-tag">أصغر عدد من المسافرين</span>
+    </div>
+  </div>
+  <button class="btn-check" type="button" disabled>هل إجابتي صحيحة؟</button>
+  <div class="fb-src" hidden>
+    <div data-fb="retry"><p class="fb-t">هذه ليست الإجابة، حاولوا مرّة أخرى.</p><p>يمكنكم النقر على زرّ المساعدة للحصول على تلميح.</p></div>
+    <div data-fb="retryPartial"><p class="fb-t">الإجابة صحيحة جزئيّا، حاولوا مرّة أخرى.</p><p>يمكنكم النقر على زرّ المساعدة للحصول على تلميح.</p></div>
+    <div data-fb="correct"><p class="fb-t">إجابتك صحيحة!</p><p>المطارات الآن مرتّبة من الأصغر إلى الأكبر بحسب عدد المسافرين الذين مرّوا عبرها.</p></div>
+    <div data-fb="wrong2"><p class="fb-t">هذا خطأ</p><p>المطارات الآن مرتّبة من الأصغر إلى الأكبر بحسب عدد المسافرين الذين مرّوا عبرها.</p></div>
+  </div>
+  <button class="nav-btn nav-prev" type="button" aria-label="العودة"></button>
+  <button class="nav-btn nav-next hidden" type="button" aria-label="التالي"></button>
+</section>
+
+<!-- ================= SCREEN 8 — שאלה 4 סעיף א — תרגיל חיבור (שקפים 20-21) ================= -->
+<section class="screen" data-partial-hint="any" data-screen="8" data-sid="q4a" data-type="question" data-kind="dnd" data-dnd-final="whole" data-dnd-toggle data-weight="6.25" data-step="4" tabindex="-1">
+  <img class="screen-bg" src="assets/images/bg-airport.jpg" alt="">
+  <div class="q-overlay"></div>
+  <button class="help-btn" type="button" data-popup="help-q4a">مساعدة</button>
+  <div class="popup-src popup-by-btn" id="help-q4a" hidden>
+    <p>مجموع المسافرين هو نتيجة تمرين جمع.</p>
+  </div>
+  <div class="q-card">
+    <h2 class="q-title">السؤال رقم 4، بند أ</h2>
+    <p class="q-body"><span class="sent">أحد البيانات في التقرير هو العدد الكلّيّ للمسافرين الذين مرّوا عبر المطار في إسرائيل في شهري آذار‑نيسان.</span><span class="sent">مرّ عبر المطار في هذين الشهرين حوالي 1,800,000 مسافر دخلوا إلى إسرائيل وحوالي 1,600,000 مسافر خرجوا منها.</span><span class="sent">انتبهوا، البيانات مقرّبة إلى مئات الآلاف. <button class="help-btn info-btn" type="button" data-popup="info-q4a" aria-label="معلومات"></button></span></p>
+    <div class="popup-src popup-by-btn" id="info-q4a" hidden>
+      <p>يمكن تقريب الأعداد إلى عشرات الآلاف أو مئات الآلاف أو الملايين وما إلى ذلك، بحسب الحاجة.</p>
+    </div>
+    <p class="q-instruction">جرّوا الأعداد والعمليّة الملائمة لتكوين تمرين لحساب العدد الكلّيّ للمسافرين في هذه الفترة. جرّوا النتيجة أيضا إلى المكان الملائم.</p>
+    <!-- The equation reads left to right: number, sign, number = result. The two numbers may swap places. -->
+    <div class="eq-row" dir="ltr">
+      <span class="dnd-slot" data-accept="c1 c3" role="button" tabindex="0" aria-label="مكان فارغ 1"></span>
+      <span class="dnd-slot" data-accept="c10" role="button" tabindex="0" aria-label="مكان فارغ 2"></span>
+      <span class="dnd-slot" data-accept="c1 c3" role="button" tabindex="0" aria-label="مكان فارغ 3"></span>
+      <span class="eq-sign">=</span>
+      <span class="dnd-slot" data-accept="c2" role="button" tabindex="0" aria-label="مكان فارغ 4"></span>
+    </div>
+    <div class="dnd-bank" aria-label="مخزن الأعداد والعمليّات">
+      <span class="chip-cell" data-for="c1"><button class="dnd-chip" type="button" data-chip="c1" data-order="1">1,800,000</button></span>
+      <span class="chip-cell" data-for="c2"><button class="dnd-chip" type="button" data-chip="c2" data-order="2">3,400,000</button></span>
+      <span class="chip-cell" data-for="c3"><button class="dnd-chip" type="button" data-chip="c3" data-order="3">1,600,000</button></span>
+      <span class="chip-cell" data-for="c4"><button class="dnd-chip" type="button" data-chip="c4" data-order="4">200,000</button></span>
+      <span class="chip-cell" data-for="c5"><button class="dnd-chip" type="button" data-chip="c5" data-order="5">-</button></span>
+      <span class="chip-cell" data-for="c6"><button class="dnd-chip" type="button" data-chip="c6" data-order="6">3,040,000</button></span>
+      <span class="chip-cell" data-for="c7"><button class="dnd-chip" type="button" data-chip="c7" data-order="7">3,004,000</button></span>
+      <span class="chip-cell" data-for="c8"><button class="dnd-chip" type="button" data-chip="c8" data-order="8">20,000</button></span>
+      <span class="chip-cell" data-for="c9"><button class="dnd-chip" type="button" data-chip="c9" data-order="9">2,000</button></span>
+      <span class="chip-cell" data-for="c10"><button class="dnd-chip" type="button" data-chip="c10" data-order="10">+</button></span>
+    </div>
+  </div>
+  <button class="btn-check" type="button" disabled>هل إجابتي صحيحة؟</button>
+  <div class="fb-src" hidden>
+    <div data-fb="retry"><p class="fb-t">هذه ليست الإجابة، حاولوا مرّة أخرى.</p><p>يمكنكم النقر على زرّ المساعدة للحصول على تلميح.</p></div>
+    <div data-fb="retryPartial"><p class="fb-t">الإجابة صحيحة جزئيّا، حاولوا مرّة أخرى.</p><p>يمكنكم النقر على زرّ المساعدة للحصول على تلميح.</p></div>
+    <div data-fb="correct"><p class="fb-t">إجابتك صحيحة!</p><p>عدد المارّين عبر المطار هو مجموع عدد الخارجين وعدد الداخلين.</p><p>الحساب: 3,400,000 = 1,800,000 + 1,600,000</p></div>
+    <div data-fb="wrong2"><p class="fb-t">هذا خطأ</p><p>عدد المارّين عبر المطار هو مجموع عدد الخارجين وعدد الداخلين.</p><p>الحساب: 3,400,000 = 1,800,000 + 1,600,000</p></div>
+  </div>
+  <button class="nav-btn nav-prev" type="button" aria-label="العودة"></button>
+  <button class="nav-btn nav-next hidden" type="button" aria-label="التالي"></button>
+</section>
+
+<!-- ================= SCREEN 9 — שאלה 4 סעיף ב — תרגיל חיסור (שקפים 22-23) ================= -->
+<section class="screen" data-partial-hint="any" data-screen="9" data-sid="q4b" data-type="question" data-kind="dnd" data-dnd-final="whole" data-dnd-toggle data-weight="6.25" data-step="4" tabindex="-1">
+  <img class="screen-bg" src="assets/images/bg-airport.jpg" alt="">
+  <div class="q-overlay"></div>
+  <button class="help-btn" type="button" data-popup="help-q4b">مساعدة</button>
+  <div class="popup-src popup-by-btn" id="help-q4b" hidden>
+    <p>الفرق هو نتيجة تمرين طرح.</p>
+  </div>
+  <div class="q-card">
+    <h2 class="q-title">السؤال رقم 4، بند ب</h2>
+    <p class="q-body"><span class="sent">أحد البيانات في التقرير هو العدد الكلّيّ للمسافرين الذين مرّوا عبر المطار في إسرائيل في شهري آذار‑نيسان.</span><span class="sent">مرّ عبر المطار في هذين الشهرين حوالي 1,800,000 مسافر دخلوا إلى إسرائيل وحوالي 1,600,000 مسافر خرجوا منها.</span><span class="sent">انتبهوا، البيانات مقرّبة إلى مئات الآلاف. <button class="help-btn info-btn" type="button" data-popup="info-q4b" aria-label="معلومات"></button></span></p>
+    <div class="popup-src popup-by-btn" id="info-q4b" hidden>
+      <p>يمكن تقريب الأعداد إلى عشرات الآلاف أو مئات الآلاف أو الملايين وما إلى ذلك، بحسب الحاجة.</p>
+    </div>
+    <p class="q-instruction">جرّوا الأعداد والعمليّة الملائمة لتكوين تمرين لحساب الفرق بين عدد المسافرين الداخلين إلى المطار وعدد المسافرين الخارجين منه.</p>
+    <!-- Left to right: 1,800,000 - 1,600,000 = 200,000 (the order of the numbers matters here). -->
+    <div class="eq-row" dir="ltr">
+      <span class="dnd-slot" data-accept="c1" role="button" tabindex="0" aria-label="مكان فارغ 1"></span>
+      <span class="dnd-slot" data-accept="c6" role="button" tabindex="0" aria-label="مكان فارغ 2"></span>
+      <span class="dnd-slot" data-accept="c5" role="button" tabindex="0" aria-label="مكان فارغ 3"></span>
+      <span class="eq-sign">=</span>
+      <span class="dnd-slot" data-accept="c3" role="button" tabindex="0" aria-label="مكان فارغ 4"></span>
+    </div>
+    <div class="dnd-bank" aria-label="مخزن الأعداد والعمليّات">
+      <span class="chip-cell" data-for="c1"><button class="dnd-chip" type="button" data-chip="c1" data-order="1">1,800,000</button></span>
+      <span class="chip-cell" data-for="c2"><button class="dnd-chip" type="button" data-chip="c2" data-order="2">3,400,000</button></span>
+      <span class="chip-cell" data-for="c3"><button class="dnd-chip" type="button" data-chip="c3" data-order="3">200,000</button></span>
+      <span class="chip-cell" data-for="c4"><button class="dnd-chip" type="button" data-chip="c4" data-order="4">20,000</button></span>
+      <span class="chip-cell" data-for="c5"><button class="dnd-chip" type="button" data-chip="c5" data-order="5">1,600,000</button></span>
+      <span class="chip-cell" data-for="c6"><button class="dnd-chip" type="button" data-chip="c6" data-order="6">-</button></span>
+      <span class="chip-cell" data-for="c7"><button class="dnd-chip" type="button" data-chip="c7" data-order="7">+</button></span>
+    </div>
+  </div>
+  <button class="btn-check" type="button" disabled>هل إجابتي صحيحة؟</button>
+  <div class="fb-src" hidden>
+    <div data-fb="retry"><p class="fb-t">هذه ليست الإجابة، حاولوا مرّة أخرى.</p><p>يمكنكم النقر على زرّ المساعدة للحصول على تلميح.</p></div>
+    <div data-fb="retryPartial"><p class="fb-t">الإجابة صحيحة جزئيّا، حاولوا مرّة أخرى.</p><p>يمكنكم النقر على زرّ المساعدة للحصول على تلميح.</p></div>
+    <div data-fb="correct"><p class="fb-t">إجابتك صحيحة!</p><p>يجب طرح عدد المسافرين الخارجين من عدد المسافرين الداخلين.</p><p>الحساب: 200,000 = 1,600,000 – 1,800,000</p></div>
+    <div data-fb="wrong2"><p class="fb-t">هذا خطأ</p><p>يجب طرح عدد المسافرين الخارجين من عدد المسافرين الداخلين.</p><p>الحساب: 200,000 = 1,600,000 – 1,800,000</p></div>
+  </div>
+  <button class="nav-btn nav-prev" type="button" aria-label="العودة"></button>
+  <button class="nav-btn nav-next hidden" type="button" aria-label="التالي"></button>
+</section>
+
+<!-- ================= SCREEN 10 — מתן נזכר בחופשה (שקף 24) ================= -->
+<section class="screen" data-screen="10" data-sid="story-holiday" data-type="explain" tabindex="-1">
+  <div class="scene scene-clip" aria-hidden="true">
+    <img class="screen-bg" src="assets/images/story-holiday-bg.jpg" alt="">
+    <video class="scene-vid" muted playsinline preload="auto" disablepictureinpicture src="assets/videos/screen10_animated.mp4"></video>
+  </div>
+  <div class="narration-banner">
+    <div class="nb-text"><p>بينما كانوا يراجعون البيانات، تذكّر مازن أنّ عائلته أيضا سافرت في عطلة الصيف الماضي!</p><p>أراد أن يعرف كم من المسافرين كانوا أطفالا وكم كانوا بالغين.</p><p>اقترحت عليه أمّه أن يفحص البيانات ويكتشف بنفسه...</p></div>
+    <button class="narr-play" type="button" aria-label="قراءة النصّ" aria-pressed="false"></button>
+    <audio class="narr-audio" preload="none" src="assets/audio/screen10_narration.mp3"></audio>
+  </div>
+  <button class="nav-btn nav-prev" type="button" aria-label="العودة"></button>
+  <button class="nav-btn nav-next hidden" type="button" aria-label="التالي"></button>
+</section>
+
+<!-- ================= SCREEN 11 — שאלה 5 — התאמת תרגיל לתיאור מילולי (שקפים 25-26) ================= -->
+<section class="screen" data-partial-hint="any" data-screen="11" data-sid="q5" data-type="question" data-kind="dnd" data-dnd-final="compare" data-dnd-badges data-dnd-toggle data-weight="12.5" data-step="5" tabindex="-1">
+  <img class="screen-bg" src="assets/images/bg-airport.jpg" alt="">
+  <div class="q-overlay"></div>
+  <button class="help-btn" type="button" data-popup="help-q5">مساعدة</button>
+  <div class="popup-src popup-by-btn" id="help-q5" hidden>
+    <p>عدد البالغين هو الفرق بين عدد المسافرين وعدد الأطفال.</p>
+    <p>انتبهوا إلى ترتيب العمليّات الحسابيّة.</p>
+  </div>
+  <div class="q-card">
+    <h2 class="q-title">السؤال رقم 5</h2>
+    <p class="q-body">مرّ عبر المطار خلال 62 يوما من شهري تموز‑آب <strong>حوالي 70,000 مسافر في كلّ يوم</strong>، منهم <strong>حوالي 10,000 طفل</strong> (البيانات مقرّبة إلى عشرات الآلاف).</p>
+    <p class="q-instruction">جرّوا إلى كلّ وصف كلاميّ التمرين الملائم لحساب التقدير.</p>
+    <p class="q-body"><strong>انتبهوا:</strong> هناك تمرينان ليس لهما وصف ملائم.</p>
+    <div class="dnd-cols">
+      <div class="dnd-col" data-fixhost><span class="dnd-slot" data-accept="c2" role="button" tabindex="0" aria-label="مكان فارغ 1"></span><p class="dnd-caption"><span class="cl">عدد الأطفال</span><span class="cl">الذين مرّوا عبر المطار</span><span class="cl">في شهري تموز‑آب</span></p></div>
+      <div class="dnd-col" data-fixhost><span class="dnd-slot" data-accept="c5" role="button" tabindex="0" aria-label="مكان فارغ 2"></span><p class="dnd-caption"><span class="cl">عدد البالغين</span><span class="cl">الذين مرّوا عبر المطار</span><span class="cl">في شهري تموز‑آب</span></p></div>
+      <div class="dnd-col" data-fixhost><span class="dnd-slot" data-accept="c4" role="button" tabindex="0" aria-label="مكان فارغ 3"></span><p class="dnd-caption"><span class="cl">عدد المسافرين</span><span class="cl">الذين مرّوا عبر المطار</span><span class="cl">في شهري تموز‑آب</span></p></div>
+      <div class="dnd-col" data-fixhost><span class="dnd-slot" data-accept="c6" role="button" tabindex="0" aria-label="مكان فارغ 4"></span><p class="dnd-caption"><span class="cl">عدد البالغين</span><span class="cl">الذين مرّوا عبر المطار</span><span class="cl">في شهر واحد</span></p></div>
+    </div>
+    <div class="dnd-bank" aria-label="مخزن التمارين">
+      <span class="chip-cell" data-for="c1"><button class="dnd-chip" type="button" data-chip="c1" data-order="1">2 : 62 × 10,000 - 70,000</button></span>
+      <span class="chip-cell" data-for="c2"><button class="dnd-chip" type="button" data-chip="c2" data-order="2">62 × 10,000</button></span>
+      <span class="chip-cell" data-for="c3"><button class="dnd-chip" type="button" data-chip="c3" data-order="3">62 × 10,000 - 70,000</button></span>
+      <span class="chip-cell" data-for="c4"><button class="dnd-chip" type="button" data-chip="c4" data-order="4">62 × 70,000</button></span>
+      <span class="chip-cell" data-for="c5"><button class="dnd-chip" type="button" data-chip="c5" data-order="5">62 × (10,000 - 70,000)</button></span>
+      <span class="chip-cell" data-for="c6"><button class="dnd-chip" type="button" data-chip="c6" data-order="6">2 : 62 × (10,000 - 70,000)</button></span>
+    </div>
+  </div>
+  <button class="btn-check" type="button" disabled>هل إجابتي صحيحة؟</button>
+  <div class="fb-src" hidden>
+    <div data-fb="retry"><p class="fb-t">هذه ليست الإجابة، حاولوا مرّة أخرى.</p><p>يمكنكم النقر على زرّ المساعدة للحصول على تلميح.</p></div>
+    <div data-fb="retryPartial"><p class="fb-t">الإجابة صحيحة جزئيّا، حاولوا مرّة أخرى.</p><p>يمكنكم النقر على زرّ المساعدة للحصول على تلميح.</p></div>
+    <div data-fb="correct"><p class="fb-t">إجابتك صحيحة!</p><p>كي نختار التمرين الصحيح، من المهمّ أن نفهم ما المطلوب حسابه.</p><p>يتمّ عرض الإجابات الصحيحة الآن، قارنوها بإجاباتكم.</p></div>
+    <div data-fb="partial"><p class="fb-t">الإجابة صحيحة جزئيّا</p><p>كي نختار التمرين الصحيح، من المهمّ أن نفهم ما المطلوب حسابه.</p><p>يتمّ عرض الإجابات الصحيحة الآن، قارنوها بإجاباتكم.</p></div>
+    <div data-fb="wrong2"><p class="fb-t">هذا خطأ</p><p>كي نختار التمرين الصحيح، من المهمّ أن نفهم ما المطلوب حسابه.</p><p>يتمّ عرض الإجابات الصحيحة الآن، قارنوها بإجاباتكم.</p></div>
+  </div>
+  <button class="nav-btn nav-prev" type="button" aria-label="العودة"></button>
+  <button class="nav-btn nav-next hidden" type="button" aria-label="التالي"></button>
+</section>
+
+<!-- ================= SCREEN 12 — אמא מציגה את הדו"ח לצוות (שקף 27) ================= -->
+<section class="screen" data-screen="12" data-sid="story-team" data-type="explain" tabindex="-1">
+  <div class="scene" aria-hidden="true">
+    <img class="screen-bg" src="assets/images/story-team-bg.jpg" alt="">
+    <div class="fx fx-day"></div>
+    <div class="fx fx-glow fx-tablet-team"></div>
+  </div>
+  <div class="narration-banner">
+    <div class="nb-text"><p>عرضت أمّ مازن البيانات على طاقمها.</p></div>
+    <button class="narr-play" type="button" aria-label="قراءة النصّ" aria-pressed="false"></button>
+    <audio class="narr-audio" preload="none" src="assets/audio/screen12_narration.mp3"></audio>
+  </div>
+  <button class="nav-btn nav-prev" type="button" aria-label="العودة"></button>
+  <button class="nav-btn nav-next hidden" type="button" aria-label="التالي"></button>
+</section>
+
+<!-- ================= SCREEN 13 — סרטון — איזו דיאגרמה מתאימה? (שקפים 28-30) ================= -->
+<section class="screen" data-screen="13" data-sid="video-chart" data-type="video" tabindex="-1">
+  <div class="video-wrap">
+    <video class="video-el" playsinline preload="metadata" disablepictureinpicture controlslist="nodownload noremoteplayback nofullscreen noplaybackrate" data-poster="assets/images/video-chart-poster.jpg">
+      <source src="assets/videos/AIRPORT_ARAB_PART3_V1.mp4?v=20261217#t=0.001" type="video/mp4">
+    </video>
+    <!-- Captions: AIRPORT_PART3_V2.srt (cue start and end, as in the file). -->
+    <div class="vcap-src" data-clear-after="25.40" hidden>
+      <span data-t="0.84" data-end="4.46">ربّما يجدر بنا أن نبني مخطّطا من البيانات،</span>
+      <span data-t="4.46" data-end="6.97">كي نرى بسهولة كم شخصا مرّ</span>
+      <span data-t="6.97" data-end="9.41">عبر مطارنا في السنة الأخيرة.</span>
+      <span data-t="9.41" data-end="12.33">مخطّط؟ تعلّمت عن ذلك في المدرسة،</span>
+      <span data-t="12.33" data-end="15.17">لكن أيّ نوع من المخطّطات بالضبط؟</span>
+      <span data-t="15.17" data-end="17.38">مخطّط الأعمدة ملائم هنا،</span>
+      <span data-t="17.38" data-end="20.18">إذا رسمنا أعمدة بارتفاعات مختلفة،</span>
+      <span data-t="20.18" data-end="22.21">سيسهل علينا أن نرى قيم</span>
+      <span data-t="22.21" data-end="25.40">البيانات المختلفة وأن نقارن بينها.</span>
+    </div>
+    <div class="video-caption hidden"><p></p></div>
+    <!-- An example bar chart beside the man's head, drawn from the video's clock (script.js initVideoChart): fades in at 15.04 s (the cut to the close-up of the man and the boy, just before the colleague's first line "مخطّط الأعمدة ملائم هنا"), one bar after another from 15.94 s, a dashed comparison line at 23.80 s ("وأن نقارن بينها"), fades out at 28.37 s. Not the lomda's data. -->
+    <div class="video-chart is-off" aria-hidden="true" data-show-from="15.04" data-show-until="28.37"><svg viewBox="0 0 320 290" aria-hidden="true"><defs><linearGradient id="vcBlue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3d93f5"/><stop offset="1" stop-color="#1558c0"/></linearGradient></defs><line class="vc-axis" x1="34" y1="14" x2="34" y2="274"/><polygon class="vc-head" points="26,22 34,6 42,22"/><line class="vc-tick" x1="26" y1="228" x2="34" y2="228"/><line class="vc-tick" x1="26" y1="182" x2="34" y2="182"/><line class="vc-tick" x1="26" y1="136" x2="34" y2="136"/><line class="vc-tick" x1="26" y1="90" x2="34" y2="90"/><line class="vc-tick" x1="26" y1="44" x2="34" y2="44"/><line class="vc-axis" x1="26" y1="274" x2="312" y2="274"/><rect class="vc-bar" data-h="110" data-at="15.94" x="52" y="274" width="40" height="0" rx="3"/><rect class="vc-bar" data-h="190" data-at="16.54" x="104" y="274" width="40" height="0" rx="3"/><rect class="vc-bar" data-h="70" data-at="17.14" x="156" y="274" width="40" height="0" rx="3"/><rect class="vc-bar" data-h="230" data-at="17.74" x="208" y="274" width="40" height="0" rx="3"/><rect class="vc-bar" data-h="150" data-at="18.34" x="260" y="274" width="40" height="0" rx="3"/><line class="vc-cmp" x1="34" y1="44" x2="312" y2="44" data-at="23.80"/></svg></div>
+    <button class="play-btn-big" type="button" aria-label="تشغيل الفيديو"></button>
+  </div>
+  <button class="nav-btn nav-prev" type="button" aria-label="العودة"></button>
+  <button class="nav-btn nav-next hidden" type="button" aria-label="التالي"></button>
+</section>
+
+<!-- ================= SCREEN 14 — שאלה 6 סעיף א — שרטוט עמודה (נובמבר-דצמבר) (שקפים 31-32) ================= -->
+<section class="screen" data-screen="14" data-sid="q6a" data-type="question" data-kind="applet" data-answer="2400000" data-tolerance="0" data-weight="6.25" data-step="6" tabindex="-1">
+  <img class="screen-bg" src="assets/images/bg-airport.jpg" alt="">
+  <div class="q-overlay"></div>
+  <button class="help-btn" type="button" data-popup="help-q6a">مساعدة</button>
+  <div class="popup-src popup-by-btn" id="help-q6a" hidden>
+    <p>كي نجد كمية أكبر بمرّتين من كمية أخرى، نضرب الكمية في 2.</p>
+  </div>
+  <div class="q-card">
+    <h2 class="q-title">السؤال رقم 6، بند أ</h2>
+    <p class="q-body">عرض التقرير البيانات السنويّة (البيانات مقرّبة إلى مئات الآلاف).<br>كان عدد المسافرين في المطار في شهري <strong>تشرين الثاني‑كانون الأول</strong> أكبر بمرّتين من عدد المسافرين في أيار‑حزيران.</p>
+    <p class="q-instruction">جرّوا العمود بواسطة الفأرة إلى الارتفاع الملائم لعدد المسافرين في شهري تشرين الثاني‑كانون الأول.</p>
+    <div class="applet-frame"><iframe src="assets/app/graph.html?part=a&amp;v=9" title="مخطّط أعمدة للرسم" scrolling="no"></iframe></div>
+  </div>
+  <button class="btn-check" type="button" disabled>هل إجابتي صحيحة؟</button>
+  <div class="fb-src" hidden>
+    <div data-fb="retry"><p class="fb-t">هذه ليست الإجابة، حاولوا مرّة أخرى.</p><p>يمكنكم النقر على زرّ المساعدة للحصول على تلميح.</p></div>
+    <div data-fb="correct"><p class="fb-t">إجابتك صحيحة!</p><p>العدد الأكبر بمرّتين من 1,200,000 هو:</p><p><span class="ltr">1,200,000 × 2 = 2,400,000</span></p><p>يعني ذلك أنّه مرّ عبر المطار في تشرين الثاني‑كانون الأول حوالي 2,400,000 مسافر.</p></div>
+    <div data-fb="wrong2"><p class="fb-t">هذا خطأ</p><p>العدد الأكبر بمرّتين من 1,200,000 هو:</p><p><span class="ltr">1,200,000 × 2 = 2,400,000</span></p><p>يعني ذلك أنّه مرّ عبر المطار في تشرين الثاني‑كانون الأول حوالي 2,400,000 مسافر.</p></div>
+  </div>
+  <button class="nav-btn nav-prev" type="button" aria-label="العودة"></button>
+  <button class="nav-btn nav-next hidden" type="button" aria-label="التالي"></button>
+</section>
+
+<!-- ================= SCREEN 15 — שאלה 6 סעיף ב — שרטוט עמודה (ספטמבר-אוקטובר) (שקפים 33-34) ================= -->
+<section class="screen" data-screen="15" data-sid="q6b" data-type="question" data-kind="applet" data-answer="2900000" data-tolerance="0" data-weight="6.25" data-step="6" tabindex="-1">
+  <img class="screen-bg" src="assets/images/bg-airport.jpg" alt="">
+  <div class="q-overlay"></div>
+  <button class="help-btn" type="button" data-popup="help-q6b">مساعدة</button>
+  <div class="popup-src popup-by-btn" id="help-q6b" hidden>
+    <p>كي نجد عدد المسافرين الذين مرّوا في شهري أيلول‑تشرين الأول، يجب إجراء تمرين طرح.</p>
+  </div>
+  <div class="q-card">
+    <h2 class="q-title">السؤال رقم 6، بند ب</h2>
+    <p class="q-body">مرّ عبر المطار في شهري أيلول‑تشرين الأول 1,400,000 مسافر أقلّ ممّا في شهري تموز‑آب.</p>
+    <p class="q-instruction">ارسموا عمودا ملائما لعدد المسافرين في شهري أيلول‑تشرين الأول بواسطة جرّ الفأرة.</p>
+    <div class="applet-frame"><iframe src="assets/app/graph.html?part=b&amp;v=9" title="مخطّط أعمدة للرسم" scrolling="no"></iframe></div>
+  </div>
+  <button class="btn-check" type="button" disabled>هل إجابتي صحيحة؟</button>
+  <div class="fb-src" hidden>
+    <div data-fb="retry"><p class="fb-t">هذه ليست الإجابة، حاولوا مرّة أخرى.</p><p>يمكنكم النقر على زرّ المساعدة للحصول على تلميح.</p></div>
+    <div data-fb="correct"><p class="fb-t">إجابتك صحيحة!</p><p>نطرح 1,400,000 من عدد المسافرين في شهري تموز‑آب:</p><p><span class="ltr">4,300,000 – 1,400,000 = 2,900,000</span></p><p>مرّ عبر المطار في أيلول‑تشرين الأول حوالي 2,900,000 مسافر.</p></div>
+    <div data-fb="wrong2"><p class="fb-t">هذا خطأ</p><p>نطرح 1,400,000 من عدد المسافرين في شهري تموز‑آب:</p><p><span class="ltr">4,300,000 – 1,400,000 = 2,900,000</span></p><p>مرّ عبر المطار في أيلول‑تشرين الأول حوالي 2,900,000 مسافر.</p></div>
+  </div>
+  <button class="nav-btn nav-prev" type="button" aria-label="العودة"></button>
+  <button class="nav-btn nav-next hidden" type="button" aria-label="التالي"></button>
+</section>
+
+<!-- ================= SCREEN 16 — הצוות עובר לבדוק יום רגיל (שקף 35) ================= -->
+<section class="screen" data-screen="16" data-sid="story-daily" data-type="explain" tabindex="-1">
+  <div class="scene scene-clip" aria-hidden="true">
+    <img class="screen-bg" src="assets/images/story-daily-bg.jpg" alt="">
+    <video class="scene-vid" muted playsinline preload="auto" disablepictureinpicture src="assets/videos/screen16_animated.mp4"></video>
+  </div>
+  <div class="narration-banner">
+    <div class="nb-text"><p>بعد أن فحص الطاقم البيانات الشهريّة، انتقل إلى فحص ما يحدث في المطار في يوم عاديّ.</p><p>كان الهدف فهم أفضل طريقة لتوزيع طواقم العمل بين المناطق المختلفة في كلّ يوم.</p></div>
+    <button class="narr-play" type="button" aria-label="قراءة النصّ" aria-pressed="false"></button>
+    <audio class="narr-audio" preload="none" src="assets/audio/screen16_narration.mp3"></audio>
+  </div>
+  <button class="nav-btn nav-prev" type="button" aria-label="العودة"></button>
+  <button class="nav-btn nav-next hidden" type="button" aria-label="التالي"></button>
+</section>
+
+<!-- ================= SCREEN 17 — שאלה 7 — מספר הטיסות (שקפים 36-37) ================= -->
+<section class="screen" data-screen="17" data-sid="q7" data-type="question" data-kind="input" data-weight="12.5" data-step="7" tabindex="-1">
+  <img class="screen-bg" src="assets/images/bg-airport.jpg" alt="">
+  <div class="q-overlay"></div>
+  <button class="help-btn" type="button" data-popup="help-q7">مساعدة</button>
+  <div class="popup-src popup-by-btn" id="help-q7" hidden>
+    <p>عدد رحلات الطيران هو نتيجة تمرين قسمة.</p>
+  </div>
+  <div class="q-card">
+    <h2 class="q-title">السؤال رقم 7</h2>
+    <p class="q-body"><span class="sent">وجدوا في يوم معيّن أنّ عدد المسافرين الداخلين إلى البلاد حوالي <strong>60,000</strong>، وأنّ كلّ طائرة تتّسع لحوالي <strong>300</strong> مسافر.</span><span class="sent">كم رحلة طيران هبطت في المطار في يوم واحد؟</span></p>
+    <p class="q-instruction">احسبوا عدد رحلات الطيران التي هبطت واكتبوا الإجابة:</p>
+    <p class="q-answer-line"><span class="q-input" data-answer="200" data-match="value"><input class="q-in" inputmode="numeric" aria-label="عدد رحلات الطيران"></span> رحلة طيران.</p>
+    <img class="q-pic" src="assets/images/q7-airplane.png" alt="">
+  </div>
+  <button class="btn-check" type="button" disabled>هل إجابتي صحيحة؟</button>
+  <div class="fb-src" hidden>
+    <div data-fb="retry"><p class="fb-t">هذه ليست الإجابة، حاولوا مرّة أخرى.</p><p>يمكنكم النقر على زرّ المساعدة للحصول على تلميح.</p></div>
+    <div data-fb="correct"><p class="fb-t">إجابتك صحيحة!</p><p>كي نجد عدد رحلات الطيران، يجب قسمة 60,000 على 300، هكذا:</p><p>200 = 300 : 60,000</p></div>
+    <div data-fb="wrong2"><p class="fb-t">هذا خطأ</p><p>كي نجد عدد رحلات الطيران، يجب قسمة 60,000 على 300، هكذا:</p><p>200 = 300 : 60,000</p></div>
+  </div>
+  <button class="nav-btn nav-prev" type="button" aria-label="العودة"></button>
+  <button class="nav-btn nav-next hidden" type="button" aria-label="التالي"></button>
+</section>
+
+<!-- ================= SCREEN 18 — שאלה 8 — מספר המזוודות (שקפים 38-39) ================= -->
+<section class="screen" data-screen="18" data-sid="q8" data-type="question" data-kind="input" data-weight="12.5" data-step="8" tabindex="-1">
+  <img class="screen-bg" src="assets/images/bg-airport.jpg" alt="">
+  <div class="q-overlay"></div>
+  <button class="help-btn" type="button" data-popup="help-q8">مساعدة</button>
+  <div class="popup-src popup-by-btn" id="help-q8" hidden>
+    <p>كي نجد ثلث عدد، علينا أن نقسمه على 3.</p>
+  </div>
+  <div class="q-card">
+    <h2 class="q-title">السؤال رقم 8</h2>
+    <p class="q-body">وجدوا في يوم معيّن أنّ عدد المغادرين من البلاد حوالي <strong>75,000</strong> مسافر.</p>
+    <p class="q-body"><span class="sent"><span class="frac"><span>1</span><span>3</span></span> من المسافرين في ذلك اليوم يسافرون إلى وجهات بعيدة، ويأتي كلّ مسافر منهم مع <strong>حقيبتي سفر</strong> إضافة إلى حقيبة اليد.</span><span class="sent">يسافر باقي المسافرين إلى وجهات قريبة، ويأتي كلّ مسافر منهم مع <strong>حقيبة سفر واحدة</strong> وحقيبة يد.</span><span class="sent">تُرسل جميع حقائب السفر إلى عنبر الأمتعة، ويحمل جميع المسافرين حقائب اليد معهم إلى الطائرة.</span><span class="sent">كم حقيبة سفر تصل للتحميل في عنبر الأمتعة؟</span></p>
+    <p class="q-instruction">احسبوا عدد حقائب السفر التي ستُحمّل في عنبر الأمتعة واكتبوا الإجابة:</p>
+    <p class="q-answer-line"><span class="q-input" data-answer="100000" data-match="value"><input class="q-in" inputmode="numeric" data-maxlen="6" aria-label="عدد حقائب السفر"></span> حقيبة سفر.</p>
+    <img class="q-pic" src="assets/images/q8-suitcase.png" alt="">
+  </div>
+  <button class="btn-check" type="button" disabled>هل إجابتي صحيحة؟</button>
+  <div class="fb-src" hidden>
+    <div data-fb="retry"><p class="fb-t">هذه ليست الإجابة، حاولوا مرّة أخرى.</p><p>يمكنكم النقر على زرّ المساعدة للحصول على تلميح.</p></div>
+    <div data-fb="correct"><p class="fb-t">إجابتك صحيحة!</p>
+      <div class="fb-step"><p>نجد في المرحلة الأولى عدد المسافرين إلى الوجهات البعيدة، هكذا:</p><p>25,000 = 3 : 75,000</p></div><div class="fb-step"><p>يأتي كلّ مسافر مع حقيبتي سفر، ولذلك مجموع حقائب السفر إلى الوجهات البعيدة هو:</p><p>50,000 = 2 × 25,000</p></div><div class="fb-step"><p>عدد المسافرين إلى الوجهات القريبة هو:</p><p>50,000 = 25,000 – 75,000</p></div><div class="fb-step"><p>يأتي كلّ مسافر إلى الوجهات القريبة مع حقيبة سفر واحدة، ولذلك مجموع حقائب السفر إلى جميع الوجهات هو:</p><p>100,000 = 50,000 + 50,000</p></div></div>
+    <div data-fb="wrong2"><p class="fb-t">هذا خطأ</p>
+      <div class="fb-step"><p>نجد في المرحلة الأولى عدد المسافرين إلى الوجهات البعيدة، هكذا:</p><p>25,000 = 3 : 75,000</p></div><div class="fb-step"><p>يأتي كلّ مسافر مع حقيبتي سفر، ولذلك مجموع حقائب السفر إلى الوجهات البعيدة هو:</p><p>50,000 = 2 × 25,000</p></div><div class="fb-step"><p>عدد المسافرين إلى الوجهات القريبة هو:</p><p>50,000 = 25,000 – 75,000</p></div><div class="fb-step"><p>يأتي كلّ مسافر إلى الوجهات القريبة مع حقيبة سفر واحدة، ولذلك مجموع حقائب السفر إلى جميع الوجهات هو:</p><p>100,000 = 50,000 + 50,000</p></div></div>
+  </div>
+  <button class="nav-btn nav-prev" type="button" aria-label="العودة"></button>
+  <button class="nav-btn nav-next hidden" type="button" aria-label="التالي"></button>
+</section>
+
+<!-- ================= SCREEN 19 — סרטון הסיום וסיימתי (שקפים 40-42) ================= -->
+<section class="screen" data-screen="19" data-sid="finish" data-type="finish" tabindex="-1">
+  <div class="video-wrap">
+    <video class="video-el" playsinline preload="metadata" disablepictureinpicture controlslist="nodownload noremoteplayback nofullscreen noplaybackrate" data-poster="assets/images/finish-poster.jpg">
+      <source src="assets/videos/AIRPORT_ARAB_PART4_V1.mp4?v=20261217#t=0.001" type="video/mp4">
+    </video>
+    <!-- Captions: AIRPORT_PART4_V2.srt (cue start and end, as in the file). -->
+    <div class="vcap-src" data-clear-after="37.51" hidden>
+      <span data-t="0.51" data-end="2.52">أيّها الطاقم العزيز،</span>
+      <span data-t="2.52" data-end="4.53">بفضل عملنا المشترك،</span>
+      <span data-t="4.53" data-end="7.48">نحن مستعدّون لموسم الرحلات الجوّيّة،</span>
+      <span data-t="7.48" data-end="8.97">أي موسم الصيف!</span>
+      <span data-t="8.97" data-end="12.34">نعرف الآن متى نتوقّع الازدحام</span>
+      <span data-t="12.34" data-end="16.64">وكم مسافرا وطائرة وحقيبة سنستقبل.</span>
+      <span data-t="17.29" data-end="21.24">وهكذا نستطيع تنظيم طواقم العمل والنشاط</span>
+      <span data-t="21.24" data-end="23.74">في المطار على أفضل وجه.</span>
+      <span data-t="23.74" data-end="24.61">حسنا.</span>
+      <span data-t="24.61" data-end="30.81">إذن تبيّن أنّ الأمر ليس فقط أنّ الناس يأتون ويصعدون إلى الطائرة ويسافرون.</span>
+      <span data-t="30.81" data-end="34.15">الآن أفهم كيف تساعد بيانات السنة الماضية</span>
+      <span data-t="34.15" data-end="37.51">في تخطيط النشاط في المطار للسنة القادمة.</span>
+    </div>
+    <div class="video-caption hidden"><p></p></div>
+    <button class="play-btn-big" type="button" aria-label="تشغيل الفيديو"></button>
+  </div>
+  <!-- The button appears when the video ends (slide 41 note): script.js, onVideoEnded. -->
+  <button class="btn-primary finish-btn hidden" type="button" data-action="finish" data-after-video>انتهيت</button>
+  <button class="nav-btn nav-prev" type="button" aria-label="العودة"></button>
+</section>
+
+<!-- ================= Global elements (outside every screen) ================= -->
+<div id="q-stepper" class="q-stepper" aria-hidden="true"></div>
+
+<div id="feedback-popup" role="alertdialog" aria-labelledby="fb-title" tabindex="-1">
+  <button class="fb-close" type="button" aria-label="إغلاق"></button>
+  <div class="fb-title-row"><span class="fb-icon" aria-hidden="true"></span><div class="fb-title" id="fb-title"></div></div>
+  <div class="fb-body" id="fb-body"></div>
+  <button class="fb-mine" id="fb-mine" type="button" aria-pressed="false" hidden>إجابتي</button>
+</div>
+
+<!-- The end of the lomda (script.js: finishLomda). Score pop-up first; its X shows the dark screen that sends the learner back to the Moodle.
+     The wording and the logo (assets/images/moodle-logo-white.svg) are the approved ending (Hebrew and Arabic). -->
+<div id="final-score" role="dialog" aria-modal="true" aria-labelledby="final-score-title" tabindex="-1" hidden>
+  <div class="final-score-card">
+    <button class="final-score-close" type="button" aria-label="إغلاق"></button>
+    <h1 id="final-score-title">كلّ الاحترام، أنهيت المهمّة!</h1>
+    <p class="final-score-value">علامتك هي <bdi data-final-grade>0</bdi></p>
+    <p class="final-score-hint">يجب إغلاق المهمّة بالنقر على X.</p>
+  </div>
+</div>
+<div id="final-return" role="dialog" aria-modal="true" aria-labelledby="final-return-text" tabindex="-1" hidden data-subject="math">
+  <div class="return-stage">
+    <p id="final-return-text" class="return-text">الآن أغلقوا الوحدة التعليمية<br>وعودوا للإجابة عن أسئلة المساق في<img class="return-moodle-logo" src="assets/images/moodle-logo-white.svg" alt="Moodle"></p>
+    <button class="return-close" type="button">إغلاق الوحدة التعليمية</button>
+    <p class="return-hint" hidden>يمكنكم إغلاق هذه النافذة.</p>
+  </div>
+</div>
+
+<div id="img-zoom-modal" role="dialog" aria-modal="true" aria-label="عرض مكبّر" tabindex="-1">
+  <div class="img-zoom-panel">
+    <button class="img-zoom-close" type="button" data-zoom-close aria-label="إغلاق">✕</button>
+    <div id="img-zoom-body"></div>
+  </div>
+</div>
+
+<div id="reopen-popup" role="dialog" aria-modal="true" aria-label="إعادة العرض" tabindex="-1">
+  <div id="reopen-popup-body"></div>
+</div>
+
+<div id="a11y-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+
+<!-- Engine strings for screen readers — kept here so they are translated with everything else. -->
+<div id="ui-text" hidden>
+  <span data-key="close">إغلاق</span>
+  <span data-key="dnd-picked">تم الاختيار. اختاروا مكانا فارغا واضغطوا Enter.</span>
+  <span data-key="dnd-placed">وضع في المكان.</span>
+  <span data-key="dnd-right">صحيح</span>
+  <span data-key="dnd-wrong">غير صحيح</span>
+  <span data-key="dnd-correct-is">الإجابة الصحيحة:</span>
+  <span data-key="answer-mine">إجابتي</span>
+  <span data-key="answer-right">الإجابة الصحيحة</span>
+</div>
+
+<!-- Video control bar, copied into every .video-wrap by script.js -->
+<template id="vctrls-tpl">
+  <div class="vctrls" dir="ltr">
+    <button class="vc-btn" type="button" data-play aria-label="تشغيل أو إيقاف مؤقت">▶</button>
+    <span class="vc-time" data-cur>0:00</span>
+    <input class="vc-seek" type="range" min="0" max="1000" value="0" step="1" data-seek aria-label="شريط التقدّم">
+    <span class="vc-time" data-dur>0:00</span>
+    <button class="vc-btn vc-cc" type="button" data-cc aria-pressed="true" aria-label="الترجمة النصّية">CC</button>
+    <button class="vc-btn" type="button" data-mute aria-pressed="false" aria-label="كتم الصوت">🔊</button>
+    <input class="vc-vol" type="range" min="0" max="100" value="100" step="1" data-vol aria-label="مستوى الصوت">
+    <button class="vc-btn" type="button" data-full aria-pressed="false" aria-label="شاشة كاملة">⛶</button>
+  </div>
+</template>
+
+</div><!-- /#app -->
+<script src="script.js"></script>
+</body>
+</html>

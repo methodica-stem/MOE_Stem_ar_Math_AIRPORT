@@ -1,0 +1,83 @@
+/* ============================================================
+   style-ar.css — Arabic layout adjustments for the Airport lomda.
+   Loaded after styles.css (which stays byte-identical to the Hebrew build).
+   Every rule says which screen and why.
+
+   Track elementary-math (stem-lomda-ar-translate data/tracks/elementary-math.json): text is never smaller than
+   the Hebrew (40px question, instruction and feedback text). Room is made by moving and reshaping panels. 2026-11-30.
+   2026-12-14: the font is Calibri (narrower than Almarai), so the one text-size exception (screen 18 feedback, 38px) is
+   gone: it is 40px again, as in the Hebrew. The only smaller type left is the help-button label (a button, not text).
+   ============================================================ */
+
+/* ── Help button (every question screen) ─────────────────────
+   The Hebrew label עזרה is 36px bold in a 120px round button; "مساعدة" at that size ran over the dark face.
+   A button label, not question text: same weight, smaller, one line (as in Drone grid). 22px, not 25: at 25 the
+   word nearly touched the white ring (14px from the edge, the Hebrew 20; button_fit.py). The button cannot grow:
+   its box already meets the question's line boxes on four screens. */
+.help-btn:not(.info-btn) { font-size: 30px; white-space: nowrap; letter-spacing: 0; }   /* Calibri (2026-12-14): 81px of the 120px button, 19px clear of the ring; was 22px with the wider Almarai */
+
+/* ── Check button (every question screen) ─────────────────────
+   The Hebrew צדקתי? fits the 187x115 chalkboard picture at 42px; "هل إجابتي صحيحة؟" ran over its chalk line.
+   The button grows to 250x154, the picture's own proportions (187x115 x 1.34): the whole chalkboard scales evenly,
+   exactly as the Hebrew draws it, only larger. (Drawing it as a frame with border-image stretched the long corner
+   strokes along the edges into extra white lines; Yael, 30.11.) The label is on two balanced lines at the Hebrew
+   42px, 19px inside the chalk line. It grows to the LEFT and up: its right edge stays at 457, because the retry
+   panel starts at 480 and must never cover it (the learner picks again with that panel open). Screens 14-15 keep
+   the Hebrew left: 800 (their retry panel is to the left, 190-780), so there it grows to the right. */
+.btn-check { left: 207px; width: 250px; height: 154px; padding: 0 24px 4px; line-height: 1.1; text-wrap: balance; }
+
+/* ── Screen 3 (q1): the final panel with the four readings ─────
+   At 40px the Tokyo reading is two lines even in the widest panel, so the panel is 442px tall and would cover the
+   city cards. The panel is widened to the left (the cards are above it, nothing is there), and while a FINAL panel
+   is open the cards are drawn at 80% from their top edge (bottom 593, panel top 610). The retry panel is the
+   Hebrew one. */
+#feedback-popup.fb-q1.correct, #feedback-popup.fb-q1.wrong2 { left: 40px; width: 1660px; padding-left: 16px; }
+/* One city per line (Yael, 30.11): the Tokyo reading at 40px is 1539px. 12px less padding at the panel's left end
+   and 12px (not 18) between the speaker and the text give it one line, 21px from the panel's edge. */
+#feedback-popup.fb-q1 .fb-read { gap: 12px; }
+#feedback-popup.fb-q1 .fb-read span { white-space: nowrap; }
+#app:has(#feedback-popup.fb-q1.correct.show) [data-sid="q1"] .q-answers,
+#app:has(#feedback-popup.fb-q1.wrong2.show) [data-sid="q1"] .q-answers { transform: scale(.8); transform-origin: 50% 0; }
+
+/* ── Screens 8 and 9 (q4a, q4b): question at 40px, bank clear of the retry panel ──
+   The Arabic question is a line longer than the Hebrew, which pushed the bank's second row under the first-try
+   panel. The text starts 52px higher (title at 101, clear of the help button on the left), the gaps under the
+   question and the instruction are 8px, and the retry panel sits 12px lower with 20px padding: bank bottom 866,
+   panel top 892. */
+[data-sid="q4a"] .q-card, [data-sid="q4b"] .q-card { padding-top: 84px; }
+[data-sid="q4a"] .q-body, [data-sid="q4b"] .q-body,
+[data-sid="q4a"] .q-instruction, [data-sid="q4b"] .q-instruction { margin-bottom: 8px; }
+#feedback-popup.fb-q4a.retry, #feedback-popup.fb-q4b.retry,
+#feedback-popup.fb-q4a.retryPartial, #feedback-popup.fb-q4b.retryPartial { bottom: 28px; padding-top: 20px; padding-bottom: 20px; }
+
+/* ── Screen 11 (q5): the two bold parts of the sentence stay whole ── */
+[data-sid="q5"] .q-body strong { white-space: nowrap; }
+
+/* ── Screens 14 and 15 (q6a, q6b): the final panel across the bottom ──
+   At 40px the text column beside the chart runs to y 684 (q6a), so the Hebrew place for the final panel (the
+   bottom of that column) would cover the instruction. The final panel goes across the bottom instead, under the
+   chart (chart bottom 809) and the column, with the first line and its calculation side by side on one row:
+   panel top 860. The retry panel is the Hebrew one (under the column, clear of the check button). */
+#feedback-popup.fb-q6a.correct, #feedback-popup.fb-q6a.wrong2,
+#feedback-popup.fb-q6b.correct, #feedback-popup.fb-q6b.wrong2 { left: 40px; width: 1660px; bottom: 28px; }
+#feedback-popup.fb-q6a.correct .fb-body p:nth-child(-n+2), #feedback-popup.fb-q6a.wrong2 .fb-body p:nth-child(-n+2),
+#feedback-popup.fb-q6b.correct .fb-body p:nth-child(-n+2), #feedback-popup.fb-q6b.wrong2 .fb-body p:nth-child(-n+2) { display: inline-block; margin-left: 24px; }
+
+/* ── Screen 18 (q8): question at 40px, the final panel beside the answer ──
+   The Arabic question is two lines longer than the Hebrew. The instruction now uses the full width (one line; the
+   suitcase below it is hidden once the answer is final), and the final panel sits to the left of the answer
+   ("حقيبة سفر." starts at x 1323) instead of under it. Its text is 40px, as in the Hebrew (with Calibri the two
+   columns fit; with Almarai they were 70px too tall and the text had to be 38px). */
+[data-sid="q8"] .q-instruction { margin-left: 0; }
+#feedback-popup.fb-q8.correct, #feedback-popup.fb-q8.wrong2 { left: 40px; width: 1265px; padding-top: 4px; }
+#feedback-popup.fb-q8.correct .fb-body p, #feedback-popup.fb-q8.wrong2 .fb-body p { font-size: 40px; text-wrap: pretty; }
+
+/* ── Screens 8, 9, 14, 15: no single word left alone on a sentence's last line ── */
+[data-sid="q4a"] .q-body, [data-sid="q4b"] .q-body, [data-sid="q6a"] .q-body, [data-sid="q6b"] .q-body,
+[data-sid="q6a"] .q-instruction, [data-sid="q6b"] .q-instruction { text-wrap: pretty; }
+
+/* ── Screens 14 and 15 (q6a, q6b): the question text starts clear of the help button ──
+   With Calibri (2026-12-14) the first body line of screen 14 wraps at "(البيانات مقرّبة" and its left end ran 67x23px into the
+   help button's box (70-190, 48-168). The Hebrew column pulls the title up by 22px; here it sits 26px lower (margin-top 4px)
+   and the chart, which is in the other grid column, stays where it is. */
+[data-sid="q6a"] .q-title, [data-sid="q6b"] .q-title { margin-top: 4px; }

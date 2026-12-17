@@ -1,0 +1,69 @@
+/* ============================================================
+   fonts-ar.css - Arabic typeface of the Arabic build: Calibri.
+
+   The Hebrew unit pulls 'Assistant' (Hebrew only: it has no Arabic glyphs). The family NAME is kept and re-declared
+   here against the installed Calibri, so every font-family rule in styles.css and in the applet (which links this
+   file) picks Calibri up unchanged and styles.css stays byte-identical to the Hebrew build.
+
+   Calibri has three faces, so the seven weights map to them:
+       200, 300 -> Calibri Light      400, 500 -> Calibri      600, 700, 800 -> Calibri Bold
+   Fallbacks inside each src, in order: Carlito (the metric-compatible Calibri clone on Linux / Chrome OS), then Arial.
+   Calibri is not shipped with the lesson (licence); it comes from the learner's system.
+   (Until 2026-12-14 this file declared Almarai; its woff2 files were moved out of assets/fonts/ the same day.)
+   ============================================================ */
+
+@font-face {
+  font-family: 'Assistant';
+  font-style: normal;
+  font-weight: 200;
+  font-display: swap;
+  src: local('Calibri Light'), local('Calibri-Light'), local('Carlito'), local('Arial');
+}
+
+@font-face {
+  font-family: 'Assistant';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: local('Calibri Light'), local('Calibri-Light'), local('Carlito'), local('Arial');
+}
+
+@font-face {
+  font-family: 'Assistant';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: local('Calibri'), local('Carlito'), local('Arial');
+}
+
+@font-face {
+  font-family: 'Assistant';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: local('Calibri'), local('Carlito'), local('Arial');
+}
+
+@font-face {
+  font-family: 'Assistant';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: local('Calibri Bold'), local('Calibri-Bold'), local('Carlito Bold'), local('Carlito-Bold'), local('Arial Bold'), local('Arial-BoldMT');
+}
+
+@font-face {
+  font-family: 'Assistant';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: local('Calibri Bold'), local('Calibri-Bold'), local('Carlito Bold'), local('Carlito-Bold'), local('Arial Bold'), local('Arial-BoldMT');
+}
+
+@font-face {
+  font-family: 'Assistant';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: local('Calibri Bold'), local('Calibri-Bold'), local('Carlito Bold'), local('Carlito-Bold'), local('Arial Bold'), local('Arial-BoldMT');
+}
